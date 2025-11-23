@@ -1,0 +1,182 @@
+/* ---- General Modal ---- */
+.wallet-selector-modal {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  padding: 1.2rem 1.5rem;
+  width: 340px;
+  max-width: 95%;
+  margin: 2.5rem auto;
+  font-family: "Inter", system-ui, sans-serif;
+  color: #111;
+  text-align: center;
+}
+
+/* ---- Modal Title ---- */
+.wallet-modal-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+/* ---- Google / Aptos Connect Button ---- */
+.aptos-connect-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.aptos-connect-button:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.13);
+  transform: translateY(-2px);
+}
+
+/* ---- Divider (Or) ---- */
+.wallet-menu-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+  position: relative;
+  color: #777;
+  font-size: 0.88rem;
+  gap: 2rem;
+}
+
+.wallet-menu-wrapper::before,
+.wallet-menu-wrapper::after {
+  content: "";
+  height: 1px;
+  background: #e5e5e5;
+  flex: 1;
+  margin: 0 0.7rem;
+}
+
+/* ---- Wallet Buttons ---- */
+.wallet-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #d0006b;
+  border: 0px solid #e4e4e4;
+  border-radius: 0px;
+  /* padding: 0.7rem 0.9rem; */
+  /* margin-bottom: 0.55rem; */
+  /* margin-top: 0.55rem; */
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  font-weight: 400;
+  font-size: medium;
+}
+
+.wallet-button:hover {
+  background: #9d0000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.13);
+  transform: translateY(-2px);
+}
+
+/* ---- Wallet Icon + Text ---- */
+.wallet-selector-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-right: 0.5rem;
+}
+
+.wallet-name-wrapper {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  color: #222;
+}
+
+.wallet-selector-text {
+  font-size: 0.93rem;
+}
+
+/* ---- Connect Button ---- */
+.wallet-connect-button {
+  background: linear-gradient(90deg, #006eff, #4f9dff);
+  border: none;
+  border-radius: 8px;
+  padding: 0.38rem 0.9rem;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 100, 255, 0.13);
+}
+
+.wallet-connect-button:hover {
+  background: linear-gradient(90deg, #005ae0, #448fff);
+  box-shadow: 0 6px 18px rgba(0, 100, 255, 0.18);
+}
+
+/* ---- Privacy + Footer ---- */
+.aptos-connect-privacy-policy-wrapper {
+  margin-top: 1.1rem;
+  font-size: 0.78rem;
+  color: #888;
+}
+
+.aptos-connect-privacy-policy-link {
+  color: #006eff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.aptos-connect-privacy-policy-link:hover {
+  text-decoration: underline;
+}
+
+/* ---- “More Wallets” Link ---- */
+.aptos-connect-powered-by,
+.about-aptos-connect-trigger-wrapper {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: #555;
+}
+
+.about-aptos-connect-trigger {
+  color: #006eff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.about-aptos-connect-trigger:hover {
+  text-decoration: underline;
+}
+
+/* ---- Smooth Animation ---- */
+.wallet-selector-modal,
+.wallet-button,
+.aptos-connect-button {
+  transition: all 0.2s ease;
+}
+
+/* ---- Modal Backdrop ---- */
+.modal-backdrop {
+  /* backdrop darken */
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-card {
+  /* subtle glass effect */
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.06);
+}

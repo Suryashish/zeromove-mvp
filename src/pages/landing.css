@@ -1,0 +1,85 @@
+:root {
+  --navbar-height: 3.5rem;
+  --landing-padding: clamp(1rem, 1.5vw, 1.25rem);
+  --landing-gap: clamp(0.8rem, 1vw, 0.75rem);
+  --sidebar-gap: 0.6rem; /* small gap between sidebar and IDE */
+
+  /* Sync these with the sidebar component so the main layout can read them
+     and shift the IDE when the rail or panel are visible. */
+  --sidebar-rail-width: clamp(3.05rem, 4vw, 3.8rem);
+  --sidebar-panel-width: clamp(12rem, 20vw, 18rem);
+}
+
+.landing-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, rgba(32, 43, 73, 0.8), rgba(12, 14, 20, 0.96));
+  overflow: hidden;
+  position: relative;
+}
+
+.landing-shell {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: var(--landing-gap);
+  padding: var(--landing-padding) clamp(0.5rem, 0.8vw, 0.75rem);
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.landing-shell > * {
+  min-width: 0;
+}
+
+/* Shift .landing-main to make space for the fixed sidebar rail.
+   When the side panel is open, the sidebar element gains .sidebar-shell--open,
+   and the sibling selector increases the left offset to include the panel width. */
+
+.landing-shell .sidebar-shell + .landing-main {
+  transition: margin-left 220ms cubic-bezier(.2,.9,.2,1);
+  margin-left: calc(var(--sidebar-rail-width, 3.2rem) + var(--sidebar-gap));
+}
+
+/* When side panel is open, add its width to the left offset */
+.landing-shell .sidebar-shell--open + .landing-main {
+  margin-left: calc(var(--sidebar-rail-width, 3.2rem) + var(--sidebar-panel-width, 15.5rem) + var(--sidebar-gap));
+}
+
+/* On smaller screens the sidebar becomes part of the document flow - remove the left offset */
+@media (max-width: 1024px) {
+  .landing-shell .sidebar-shell + .landing-main,
+  .landing-shell .sidebar-shell--open + .landing-main {
+    margin-left: 0;
+  }
+}
+
+.landing-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: var(--landing-gap);
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .landing-shell {
+    flex-direction: column;
+  }
+
+  .landing-main {
+    min-height: 55vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-shell {
+    gap: clamp(0.5rem, 3vw, 0.75rem);
+    padding: clamp(0.75rem, 4vw, 1rem) max(0.5rem, 2vw);
+  }
+}

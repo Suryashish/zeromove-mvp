@@ -1,0 +1,489 @@
+.move-ide-container {
+  width: 100%;
+  height: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #1a1c25;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  min-height: 0;
+}
+
+.ide-header {
+  background: rgba(25, 28, 38, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.ide-title {
+  display: none;
+}
+
+.ide-icon {
+  font-size: 20px;
+}
+
+.ide-tabs {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.ide-tab-empty-message {
+  padding: 8px 12px;
+  color: #6a6a6a;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.ide-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.ide-tabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ide-tabs::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.ide-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px 6px 0 0;
+  color: #a0a0a0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 200px;
+}
+
+.ide-tab.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e0e0;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ide-tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #d0d0d0;
+}
+
+.tab-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-delete {
+  background: none;
+  border: none;
+  color: #6a6a6a;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  margin-left: 4px;
+}
+
+.tab-delete:hover {
+  background: rgba(255, 85, 85, 0.2);
+  color: #ff5555;
+}
+
+.tab-new {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #c0c0c0;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.tab-new:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+  transform: scale(1.05);
+}
+
+.tab-new span {
+  font-weight: bold;
+}
+
+.ide-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ide-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+  white-space: nowrap;
+}
+
+.compile-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.compile-btn:hover {
+  background: linear-gradient(135deg, #7c92f0 0%, #8d5db8 100%);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+  transform: translateY(-1px);
+}
+
+.compile-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.deploy-btn {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
+}
+
+.deploy-btn:hover {
+  background: linear-gradient(135deg, #f5a4ff 0%, #ff6b7f 100%);
+  box-shadow: 0 4px 12px rgba(245, 87, 108, 0.5);
+  transform: translateY(-1px);
+}
+
+.deploy-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(245, 87, 108, 0.3);
+}
+
+.btn-icon {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.btn-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.ide-editor {
+  flex: 1;
+  overflow: auto;
+  background: #1e2028;
+  min-height: 0;
+  max-height: 100%;
+  text-align: left;
+  padding-left: 0;
+  position: relative;
+}
+
+/* CodeMirror content alignment fix */
+.cm-content {
+  text-align: left !important;
+  padding-left: 0 !important;
+}
+
+/* Ensure CodeMirror editor is scrollable */
+.ide-editor .cm-editor {
+  height: 100%;
+  max-height: 100%;
+}
+
+.ide-editor .cm-scroller {
+  overflow: auto !important;
+}
+
+.ide-editor .cm-content,
+.ide-editor .cm-line {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.ide-footer {
+  background: rgba(25, 28, 38, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #888888;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.footer-left, .footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-divider {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-icon {
+  font-size: 14px;
+}
+
+/* Scrollbar styling */
+.ide-editor::-webkit-scrollbar,
+.ide-editor .cm-scroller::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.ide-editor::-webkit-scrollbar-track,
+.ide-editor .cm-scroller::-webkit-scrollbar-track {
+  background: rgba(25, 28, 38, 0.5);
+}
+
+.ide-editor::-webkit-scrollbar-thumb,
+.ide-editor .cm-scroller::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+.ide-editor::-webkit-scrollbar-thumb:hover,
+.ide-editor .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Firefox scrollbar styling */
+.ide-editor,
+.ide-editor .cm-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) rgba(25, 28, 38, 0.5);
+}
+
+/* Empty state styles */
+.ide-empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e2028;
+  min-height: 0;
+  padding: 2rem;
+}
+
+.empty-state-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  max-width: 400px;
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  opacity: 0.5;
+}
+
+.empty-state-content h3 {
+  color: #e0e0e0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.empty-state-content p {
+  color: #a0a0a0;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.empty-state-button {
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.empty-state-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.empty-state-button:active {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Disabled state for buttons */
+.ide-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Wallet Selector Compact Styling for Modal */
+.wallet-selector-compact .ant-dropdown-trigger,
+.wallet-selector-compact button {
+  width: 100%;
+  min-height: 36px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+  transition: all 0.2s ease;
+}
+
+.wallet-selector-compact .ant-dropdown-trigger:hover,
+.wallet-selector-compact button:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+
+.wallet-selector-compact .ant-dropdown-trigger span,
+.wallet-selector-compact button span {
+  color: white !important;
+  font-size: 12px;
+}
+
+/* CodeMirror Autocomplete Suggestions - Deep Blue Theme */
+.cm-tooltip-autocomplete {
+  background: #1a1e2e !important;
+  border: 1px solid rgba(102, 126, 234, 0.3) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+  overflow: hidden !important;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+}
+
+.cm-tooltip-autocomplete ul {
+  background: #1a1e2e !important;
+  padding: 4px !important;
+  margin: 0 !important;
+  list-style: none !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+}
+
+.cm-tooltip-autocomplete ul li {
+  background: transparent !important;
+  color: #e0e0e0 !important;
+  padding: 8px 12px !important;
+  margin: 2px 0 !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  font-size: 13px !important;
+  border: 1px solid transparent !important;
+}
+
+.cm-tooltip-autocomplete ul li:hover {
+  background: rgba(102, 126, 234, 0.15) !important;
+  border-color: rgba(102, 126, 234, 0.3) !important;
+}
+
+.cm-tooltip-autocomplete ul li[aria-selected="true"] {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.25) 0%, rgba(118, 75, 162, 0.25) 100%) !important;
+  border-color: rgba(102, 126, 234, 0.5) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2) !important;
+}
+
+.cm-completionIcon {
+  opacity: 0.8 !important;
+  margin-right: 8px !important;
+}
+
+.cm-completionLabel {
+  color: #e0e0e0 !important;
+  font-weight: 500 !important;
+}
+
+.cm-completionDetail {
+  color: #a0a0a0 !important;
+  font-style: italic !important;
+  margin-left: 8px !important;
+  font-size: 12px !important;
+}
+
+/* Autocomplete scrollbar */
+.cm-tooltip-autocomplete ul::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.cm-tooltip-autocomplete ul::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-radius: 4px !important;
+}
+
+.cm-tooltip-autocomplete ul::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.4) !important;
+  border-radius: 4px !important;
+}
+
+.cm-tooltip-autocomplete ul::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.6) !important;
+}
+
+/* Firefox scrollbar */
+.cm-tooltip-autocomplete ul {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(102, 126, 234, 0.4) rgba(255, 255, 255, 0.05) !important;
+}
+
